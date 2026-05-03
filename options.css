@@ -1,24 +1,30 @@
 :root {
-  --accent: #4f46e5;
-  --bg: #fcfcfc;
+  --accent: #6366f1;
+  --accent-light: #eef2ff;
+  --bg: #f8f8fa;
   --surface: #ffffff;
-  --text-main: #09090b;
-  --text-mute: #71717a;
-  --border: #f1f1f4;
-  --border-strong: #e4e4e7;
-  --radius-xl: 20px;
+  --text-main: #0f0f11;
+  --text-mute: #9ca3af;
+  --border: #ebebef;
+  --border-strong: #d4d4d9;
+  --danger: #ef4444;
+  --danger-light: #fef2f2;
+  --radius-xl: 18px;
   --radius-lg: 12px;
   --radius-md: 8px;
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 20px 25px -5px rgb(0 0 0 / 0.03);
-  --danger: #ef4444;
+  --radius-sm: 6px;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: var(--bg);
+  background: var(--bg);
   color: var(--text-main);
   margin: 0;
-  padding: 80px 20px;
+  padding: 60px 24px 80px;
   display: flex;
   justify-content: center;
   -webkit-font-smoothing: antialiased;
@@ -26,164 +32,205 @@ body {
 
 .container {
   width: 100%;
-  max-width: 800px;
-  background-color: var(--surface);
-  padding: 56px;
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border);
+  max-width: 760px;
 }
 
+/* ── Header ─────────────────────────────── */
 header {
-  margin-bottom: 48px;
+  margin-bottom: 40px;
 }
 
 header h1 {
   margin: 0;
-  color: var(--text-main);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
 }
 
+/* ── Sections ───────────────────────────── */
 section {
-  margin-bottom: 64px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  margin-bottom: 20px;
 }
 
 h2 {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--text-mute);
-  margin-bottom: 28px;
+  margin: 0 0 24px;
+  font-size: 10px;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
 }
 
+/* ── Add rule form ──────────────────────── */
 .form-row {
   display: flex;
-  gap: 16px;
-  background: white;
-  padding: 32px;
-  border-radius: var(--radius-lg);
+  gap: 12px;
   align-items: flex-end;
-  border: 1.5px solid var(--border);
+  flex-wrap: wrap;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .flex-grow {
-  flex-grow: 1;
+  flex: 1;
+  min-width: 160px;
+}
+
+.align-end {
+  align-self: flex-end;
 }
 
 label {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
+  letter-spacing: 0.01em;
 }
 
-input, select {
-  padding: 12px 16px;
+input,
+select {
+  height: 40px;
+  padding: 0 14px;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
   font-size: 14px;
+  font-family: inherit;
   background: white;
-  outline: none;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   color: var(--text-main);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
-input:focus, select:focus {
-  border-color: var(--text-main);
-  background: #fafafa;
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 34px;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
 }
 
 .help-text {
-  font-size: 13px;
+  margin: 16px 0 0;
+  font-size: 12.5px;
   color: var(--text-mute);
-  margin-top: 20px;
   line-height: 1.6;
 }
 
+/* ── Table ──────────────────────────────── */
 table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
+  border-collapse: collapse;
+}
+
+thead {
+  border-bottom: 1px solid var(--border);
 }
 
 th {
-  text-align: left;
-  padding: 16px;
-  font-size: 11px;
+  padding: 0 12px 14px;
+  font-size: 10px;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--text-mute);
-  border-bottom: 1.5px solid var(--border);
+  text-align: left;
 }
 
 td {
-  padding: 24px 16px;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
+  padding: 16px 12px;
+  font-size: 13.5px;
   color: var(--text-main);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
 }
 
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background: #fafafa;
+}
+
+/* ── Badges ─────────────────────────────── */
 .type-badge {
+  display: inline-block;
   font-size: 10px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 20px;
   background: var(--text-main);
   color: white;
+  letter-spacing: 0.04em;
 }
 
+/* ── Buttons ────────────────────────────── */
 .btn-primary {
-  background-color: var(--accent);
+  height: 40px;
+  padding: 0 22px;
+  background: var(--accent);
   color: white;
   border: none;
-  padding: 14px 28px;
   border-radius: var(--radius-md);
   cursor: pointer;
-  font-weight: 700;
-  font-size: 14px;
-  transition: all 0.2s;
+  font-weight: 600;
+  font-size: 13.5px;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: opacity 0.15s, transform 0.15s;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px -10px rgba(79, 70, 229, 0.4);
-  opacity: 0.9;
+  opacity: 0.88;
+  transform: translateY(-1px);
 }
 
 .btn-danger {
+  height: 32px;
+  padding: 0 14px;
   background: transparent;
   color: var(--text-mute);
   border: 1.5px solid var(--border);
-  padding: 8px 16px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 12px;
-  transition: all 0.2s;
+  font-family: inherit;
+  transition: all 0.15s;
 }
 
 .btn-danger:hover {
-  background: var(--danger);
-  color: white;
-  border-color: var(--danger);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+  background: var(--danger-light);
+  color: var(--danger);
+  border-color: #fecaca;
 }
 
+/* ── Empty state ────────────────────────── */
 .empty-state {
   text-align: center;
-  padding: 80px 24px;
+  padding: 56px 24px;
   color: var(--text-mute);
-  background: var(--bg);
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1.5px dashed var(--border-strong);
   border-radius: var(--radius-lg);
-  font-size: 14px;
-  border: 2px dashed var(--border-strong);
+  margin-top: 16px;
 }
 
 .hidden {
