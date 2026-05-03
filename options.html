@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Edge ZoomX - Rules Management</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Edge ZoomX Settings</h1>
+    </header>
+
+    <section class="add-rule">
+      <h2>Add New Rule</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="rule-type">Type</label>
+          <select id="rule-type">
+            <option value="exact">Exact URL</option>
+            <option value="domain">Domain</option>
+            <option value="pattern">Pattern (Wildcards)</option>
+          </select>
+        </div>
+        <div class="form-group flex-grow">
+          <label for="rule-pattern">URL / Domain / Pattern</label>
+          <input type="text" id="rule-pattern" placeholder="e.g., example.com">
+        </div>
+        <div class="form-group">
+          <label for="rule-zoom">Zoom (%)</label>
+          <input type="number" id="rule-zoom" value="100" min="25" max="500">
+        </div>
+        <div class="form-group align-end">
+          <button id="add-btn" class="btn-primary">Add Rule</button>
+        </div>
+      </div>
+      <p class="help-text">
+        <strong>Exact:</strong> Full URL (https://ex.com/p). 
+        <strong>Domain:</strong> Hostname (example.com). 
+        <strong>Pattern:</strong> Use * as wildcard (e.g., *.google.com/*).
+      </p>
+    </section>
+
+    <section class="rules-list">
+      <h2>Active Rules</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Pattern</th>
+            <th>Zoom</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rules-table-body">
+          <!-- Rules will be injected here -->
+        </tbody>
+      </table>
+      <div id="no-rules" class="empty-state">No rules defined yet.</div>
+    </section>
+  </div>
+  <script src="options.js" type="module"></script>
+</body>
+</html>

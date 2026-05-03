@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Edge ZoomX</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Edge ZoomX</h1>
+      <button id="open-options" title="Settings">⚙️</button>
+    </header>
+    
+    <div class="current-info">
+      <span id="url-label">Current Site</span>
+      <div class="zoom-display">
+        <span id="zoom-level">100</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="zoom-out" class="btn-circle">−</button>
+      <input type="number" id="custom-zoom" value="100" min="25" max="500" step="5">
+      <button id="zoom-in" class="btn-circle">+</button>
+    </div>
+
+    <div class="actions">
+      <button id="reset-zoom" class="btn-secondary">Reset to 100%</button>
+    </div>
+
+    <footer>
+      <p id="status-msg">Zoom applies to this tab only.</p>
+    </footer>
+  </div>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
